@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Anu | Software Developer & Cyber Security Enthusiast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0a0a0e;
+    --ink: #e8e6e1;
+    --mid: #6e6c68;
+    --rule: #1c1c22;
+    --accent: #00d4aa;
+    --card: #0f0f14;
+    --card-hover: #141419;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  * { cursor: none !important; }
+  #cursor {
+    position: fixed; top: 0; left: 0;
+    width: 10px; height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    transition: width .2s, height .2s;
+    z-index: 9999;
+  }
+  #cursor.big {
+    width: 36px; height: 36px;
+    background: transparent;
+    border: 1.5px solid var(--accent);
+  }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.4rem 4rem;
+    background: rgba(10,10,14,.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--rule);
+    z-index: 100;
+    opacity: 0;
+    animation: fadeDown .6s .2s forwards;
+  }
+  .logo { font-family: 'DM Serif Display', serif; font-size: 1.1rem; color: var(--ink); }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2.5rem; }
+  .nav-links a {
+    text-decoration: none; color: var(--mid);
+    font-size: .75rem; letter-spacing: .14em; text-transform: uppercase;
+    transition: color .2s; position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px; background: var(--accent); transition: width .3s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-links a:hover::after { width: 100%; }
+  section { padding: 7rem 4rem; max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: .65rem; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1rem;
+  }
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400; line-height: 1.15; margin-bottom: 2rem;
+  }
+  h2 em { font-style: italic; color: var(--accent); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding-top: 9rem; position: relative; overflow: hidden;
+  }
+  #hero::before {
+    content: ''; position: absolute; top: -150px; left: -150px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(0,212,170,.06) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  #hero::after {
+    content: ''; position: absolute; bottom: 0; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(0,212,170,.03) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: .68rem; letter-spacing: .26em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp .7s .4s forwards;
+    display: flex; align-items: center; gap: .8rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: inline-block;
+    width: 30px; height: 1px; background: var(--accent);
+  }
+  .hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(4rem, 10vw, 9rem);
+    font-weight: 400; line-height: .95; margin-bottom: 2rem;
+    opacity: 0; animation: fadeUp .7s .55s forwards;
+  }
+  .hero-name em { font-style: italic; color: var(--accent); display: block; }
+  .hero-sub {
+    max-width: 520px; color: var(--mid); margin-bottom: 3rem; font-size: .88rem;
+    opacity: 0; animation: fadeUp .7s .7s forwards;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: .8rem;
+    text-decoration: none; color: var(--ink);
+    font-size: .75rem; letter-spacing: .14em; text-transform: uppercase;
+    border-bottom: 1px solid var(--rule); padding-bottom: 5px;
+    transition: color .2s, border-color .2s;
+    opacity: 0; animation: fadeUp .7s .85s forwards;
+  }
+  .hero-cta:hover { color: var(--accent); border-color: var(--accent); }
+  .hero-scroll {
+    position: absolute; right: 3.5rem; bottom: 4rem;
+    writing-mode: vertical-lr; font-size: .62rem; letter-spacing: .22em;
+    text-transform: uppercase; color: var(--mid);
+    opacity: 0; animation: fadeUp .7s 1.3s forwards;
+  }
+
+  /* ABOUT */
+  #about { border-top: 1px solid var(--rule); }
+  .about-text p { color: var(--mid); margin-bottom: 1.1rem; font-size: .88rem; max-width: 600px; }
+  .about-text p strong { color: var(--ink); font-weight: 500; }
+
+  /* SKILLS */
+  #skills { border-top: 1px solid var(--rule); }
+  .skills-intro { color: var(--mid); max-width: 500px; margin-bottom: 3.5rem; font-size: .88rem; }
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: var(--rule); border: 1px solid var(--rule);
+  }
+  .skill-card {
+    background: var(--card); padding: 2rem;
+    transition: background .25s; position: relative; overflow: hidden;
+  }
+  .skill-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 0; height: 2px; background: var(--accent); transition: width .4s;
+  }
+  .skill-card:hover { background: var(--card-hover); }
+  .skill-card:hover::after { width: 100%; }
+  .skill-cat { font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: .7rem; }
+  .skill-name { font-family: 'DM Serif Display', serif; font-size: 1.15rem; margin-bottom: 1rem; color: var(--ink); }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .tag {
+    background: #13131a; border: 1px solid var(--rule);
+    padding: .2rem .65rem; font-size: .68rem; letter-spacing: .04em;
+    border-radius: 2px; color: var(--mid);
+  }
+
+  /* PROJECTS */
+  #projects { border-top: 1px solid var(--rule); }
+  .proj-intro { color: var(--mid); max-width: 500px; margin-bottom: 3.5rem; font-size: .88rem; }
+  .proj-list { display: flex; flex-direction: column; }
+  .proj-item {
+    display: grid; grid-template-columns: 3rem 1fr auto;
+    align-items: center; gap: 2rem;
+    padding: 2rem 1rem 2rem 0;
+    border-bottom: 1px solid var(--rule);
+    text-decoration: none; color: inherit;
+    transition: padding-left .3s, background .2s;
+  }
+  
+  .proj-item:first-child { border-top: 1px solid var(--rule); }
+  .proj-item:hover { padding-left: 1.2rem; background: rgba(255,255,255,.015); }
+  .proj-num { font-size: .62rem; letter-spacing: .15em; color: var(--accent); }
+  .proj-title { font-family: 'DM Serif Display', serif; font-size: 1.45rem; margin-bottom: .3rem; color: var(--ink); }
+  .proj-desc { color: var(--mid); font-size: .82rem; }
+  .proj-tech { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .6rem; }
+  .proj-arrow { font-size: 1.1rem; color: var(--mid); transition: color .2s, transform .25s; }
+  .proj-item:hover .proj-arrow { color: var(--accent); transform: translate(4px, -4px); }
+
+  .proj-links { display: flex; gap: .6rem; flex-wrap: wrap; }
+  .proj-btn {
+    font-size: .68rem; letter-spacing: .14em; text-transform: uppercase;
+    text-decoration: none; color: var(--ink); border: 1px solid var(--rule);
+    padding: .55rem 1.1rem; white-space: nowrap; transition: color .2s, border-color .2s;
+  }
+  .proj-btn:hover { color: var(--accent); border-color: var(--accent); }
+  .proj-btn.demo { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .proj-btn.demo:hover { color: var(--bg); opacity: .8; }
+  .proj-btn.off, .proj-btn.off:hover { color: var(--mid); border: 1px dashed var(--mid); opacity: .6; }
+  .proj-status { display: inline-block; vertical-align: middle; margin-left: .8rem; font-family: 'DM Mono', monospace; font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); padding: .1rem .55rem; border-radius: 2px; }
+  #certBox { position: fixed; inset: 0; background: rgba(10,10,14,.97); z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 1.5rem; }
+  #certBox[hidden] { display: none; }
+  #certImg { max-width: 100%; max-height: 72vh; border: 1px solid var(--rule); }
+  #certTitle { text-align: center; font-size: .82rem; }
+  .cert-nav { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; justify-content: center; }
+  .cert-nav button { background: transparent; font-family: inherit; }
+  #experience { border-top: 1px solid var(--rule); }
+  .cert-list { margin-top: 2.5rem; padding-left: 1.2rem; color: var(--mid); font-size: .82rem; }
+  @media (max-width: 800px) {
+    .nav-links { flex-wrap: wrap; justify-content: flex-end; gap: .4rem 1rem; }
+    .proj-item { grid-template-columns: 2rem 1fr; gap: 1rem; }
+    .proj-links { grid-column: 2; }
+  }
+  @media (hover: none) { #cursor { display: none; } * { cursor: auto !important; } }
+
+  /* CONTACT */
+  #contact { border-top: 1px solid var(--rule); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; align-items: start; }
+  .contact-left p { color: var(--mid); margin-bottom: 2rem; font-size: .88rem; }
+  .contact-email {
+    font-family: 'DM Serif Display', serif; font-style: italic;
+    font-size: 1.3rem; color: var(--ink);
+    text-decoration: none; display: block; margin-bottom: 2rem;
+    transition: color .2s;
+  }
+  .contact-email:hover { color: var(--accent); }
+  .social-links { display: flex; gap: 1.5rem; }
+  .social-links a {
+    font-size: .68rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--mid); text-decoration: none; transition: color .2s;
+  }
+  .social-links a:hover { color: var(--accent); }
+  form { display: flex; flex-direction: column; gap: 1.6rem; }
+  .form-group { display: flex; flex-direction: column; gap: .4rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  label { font-size: .65rem; letter-spacing: .16em; text-transform: uppercase; color: var(--mid); }
+  input, textarea {
+    background: transparent;
+    border: none; border-bottom: 1px solid var(--rule);
+    padding: .65rem 0;
+    font-family: 'DM Mono', monospace; font-size: .85rem;
+    color: var(--ink); outline: none; transition: border-color .2s; resize: none;
+  }
+  input::placeholder, textarea::placeholder { color: #2a2a34; }
+  input:focus, textarea:focus { border-color: var(--accent); }
+  textarea { min-height: 110px; }
+  .btn-submit {
+    align-self: flex-start;
+    background: var(--accent); color: #0a0a0e;
+    border: none; padding: .85rem 2.6rem;
+    font-family: 'DM Mono', monospace;
+    font-size: .72rem; letter-spacing: .16em; text-transform: uppercase;
+    transition: opacity .2s; margin-top: .3rem;
+  }
+  .btn-submit:hover { opacity: .8; }
+  .form-msg { font-size: .75rem; color: var(--accent); opacity: 0; transition: opacity .3s; }
+  .form-msg.show { opacity: 1; }
+
+  footer {
+    border-top: 1px solid var(--rule);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 2rem 4rem; max-width: 1100px; margin: 0 auto;
+    color: var(--mid); font-size: .68rem; letter-spacing: .1em;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 800px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { gap: 1.4rem; }
+    section { padding: 5rem 1.5rem; }
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    footer { flex-direction: column; gap: 1rem; padding: 2rem 1.5rem; text-align: center; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-scroll { display: none; }
+  }
+  @media (max-width: 500px) {
+    .skills-grid { grid-template-columns: 1fr; }
+    .hero-name { font-size: clamp(3rem, 14vw, 5rem); }
+  }
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+
+<nav>
+  <div class="logo">Anudarshni A<span>.</span></div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-eyebrow">Software Developer & Cyber Security Enthusiast</div>
+  <h1 class="hero-name">Hello,<br><em>I'm Anudarshni</em></h1>
+  <p class="hero-sub">
+    Building logical, efficient, and secure applications — one project at a time.
+    Passionate about code, cyber security, and never stopping learning.
+  </p>
+  <a class="hero-cta" href="#projects">View my work &nbsp;↓</a>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="section-label">About</div>
+  <div class="about-text reveal">
+    <h2>Building things<br>that are <em>secure</em></h2>
+    <p>I'm a final-year B.Tech IT student and full-stack (MERN) developer with a strong interest in
+    <strong>cyber security</strong>. I enjoy building logical, efficient
+    applications and continuously improving my knowledge of secure systems
+    and programming fundamentals.</p>
+    <p>I build web applications with <strong>React, Node.js, Express</strong> and
+    SQL and NoSQL databases, while exploring secure coding practices.</p>
+    <p>Open to internships, entry-level roles, and collaboration opportunities.</p>
+  </div>
+</section>
+
+<!-- ── SKILLS ── -->
+<section id="skills">
+  <div class="section-label">Skills</div>
+  <h2 class="reveal">My <em>toolkit</em></h2>
+  <p class="skills-intro reveal" style="transition-delay:.1s">
+    Technologies and concepts I actually know and work with.
+  </p>
+  <div class="skills-grid" id="skillGrid"></div>
+</section>
+
+<!-- ── PROJECTS ── -->
+<section id="projects">
+  <div class="section-label">Projects</div>
+  <h2 class="reveal">Selected <em>work</em></h2>
+  <p class="proj-intro reveal" style="transition-delay:.1s" id="projIntro"></p>
+  <div class="proj-list" id="projList"></div>
+</section>
+
+<section id="experience">
+  <div class="section-label">Experience</div>
+  <h2 class="reveal">My <em>experience</em></h2>
+  <div class="skills-grid" id="internGrid"></div>
+  <ul class="cert-list reveal" id="certs"></ul>
+  <button type="button" class="btn-submit" id="certOpen" style="margin-top:2rem">View certificates</button>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="section-label">Contact</div>
+  <div class="contact-grid">
+    <div class="contact-left reveal">
+      <h2>Let's build<br>something <em>secure</em></h2>
+      <p>Open to internships, entry-level roles, and collaboration
+      opportunities. Feel free to reach out!</p>
+      <a class="contact-email" href="mailto:anudarshni1@gmail.com">
+        anudarshni1@gmail.com
+      </a>
+      <div class="social-links">
+        <a href="https://github.com/ANU-2705-BN" target="_blank">GitHub</a>
+        <a href="https://linkedin.com/in/anu-darshni" target="_blank" rel="noreferrer">LinkedIn</a>
+      </div>
+    </div>
+    <div class="reveal" style="transition-delay:.15s">
+      <form id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">Name</label>
+            <input type="text" id="fname" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label for="femail">Email</label>
+            <input type="email" id="femail" placeholder="your@email.com" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="fsubject">Subject</label>
+          <input type="text" id="fsubject" placeholder="What's this about?" />
+        </div>
+        <div class="form-group">
+          <label for="fmessage">Message</label>
+          <textarea id="fmessage" placeholder="Tell me about your project or opportunity..." required></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Send Message</button>
+        <div class="form-msg" id="formMsg">Your email app should open. Press Send there. If nothing opens, email anudarshni1@gmail.com</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div id="certBox" role="dialog" aria-modal="true" aria-label="Certificates" hidden>
+  <div id="certTitle"></div>
+  <img id="certImg" alt="">
+  <div class="cert-nav">
+    <button type="button" class="proj-btn" id="certPrev">← Previous</button>
+    <span id="certCount"></span>
+    <button type="button" class="proj-btn" id="certNext">Next →</button>
+    <button type="button" class="proj-btn" id="certClose">Close ✕</button>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <span>© 2026 Anu. All rights reserved.</span>
+  <span>Software Developer & Cyber Security Enthusiast</span>
+</footer>
+
+<script src="data.js"></script>
+<script>
+  const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+  const tags = list => list.map(t => `<span class="tag">${esc(t)}</span>`).join('');
+  const link = (label, url, cls) => url ? `<a class="proj-btn ${cls}" href="${esc(url)}" target="_blank" rel="noreferrer">${label}</a>` : '';
+  const card = (cat, name, body) => `<div class="skill-card reveal"><div class="skill-cat">${esc(cat)}</div><div class="skill-name">${esc(name)}</div>${body}</div>`;
+
+  document.getElementById('skillGrid').innerHTML = Object.entries(SKILLS)
+    .map(([cat, list]) => card('Skills', cat, `<div class="skill-tags">${tags(list)}</div>`)).join('');
+  document.getElementById('projIntro').textContent = `${PROJECTS.length} projects from my GitHub and resume.`;
+  let num = 0;
+  const row = p => `
+    <div class="proj-item reveal">
+      <div class="proj-num">${String(++num).padStart(2, '0')}</div>
+      <div class="proj-info">
+        <div class="proj-title">${esc(p.title)}${p.status === 'ongoing' ? '<span class="proj-status">Ongoing</span>' : ''}</div>
+        <div class="proj-desc">${esc(p.text)}</div>
+        <div class="proj-tech">${tags(p.tech)}</div>
+      </div>
+      <div class="proj-links">${link('Demo', p.demo, 'demo') || '<span class="proj-btn off" title="Demo not available yet">Demo soon</span>'}${link('GitHub', p.github, '')}</div>
+    </div>`;
+  document.getElementById('projList').innerHTML = PROJECTS.map(row).join('');
+  document.getElementById('internGrid').innerHTML = INTERNSHIPS
+    .map(x => card(x.period, x.role, `<div class="proj-desc">${esc(x.company)}</div>`)).join('');
+  document.getElementById('certs').innerHTML = CERTIFICATES.map(c => `<li>${esc(c)}</li>`).join('');
+
+  const $id = id => document.getElementById(id);
+  let at = 0;
+  const show = i => {
+    at = (i + CERTIFICATE_FILES.length) % CERTIFICATE_FILES.length;
+    const c = CERTIFICATE_FILES[at];
+    $id('certImg').src = c.image; $id('certImg').alt = c.title;
+    $id('certTitle').textContent = c.title;
+    $id('certCount').textContent = `${at + 1} / ${CERTIFICATE_FILES.length}`;
+  };
+  const toggle = open => {
+    $id('certBox').hidden = !open;
+    document.body.style.overflow = open ? 'hidden' : '';
+    $id(open ? 'certNext' : 'certOpen').focus();
+  };
+  $id('certOpen').onclick = () => { show(0); toggle(true); };
+  $id('certPrev').onclick = () => show(at - 1);
+  $id('certNext').onclick = () => show(at + 1);
+  $id('certClose').onclick = () => toggle(false);
+  document.addEventListener('keydown', e => {
+    if ($id('certBox').hidden) return;
+    if (e.key === 'Escape') toggle(false);
+    if (e.key === 'ArrowLeft') show(at - 1);
+    if (e.key === 'ArrowRight') show(at + 1);
+  });
+
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top  = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, button, input, textarea').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('big'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('big'));
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const msg = document.getElementById('formMsg');
+    const val = id => document.getElementById(id).value;
+    const body = `${val('fmessage')}\n\nFrom: ${val('fname')} (${val('femail')})`;
+    location.href = `mailto:anudarshni1@gmail.com?subject=${encodeURIComponent(val('fsubject') || 'Portfolio enquiry')}&body=${encodeURIComponent(body)}`;
+    msg.classList.add('show');
+  });
+</script>
+</body>
+</html>
