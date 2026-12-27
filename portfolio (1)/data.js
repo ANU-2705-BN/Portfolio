@@ -20,7 +20,7 @@ const PROJECTS = [
     demo: "", github: "https://github.com/ANU-2705-BN/ResuGen" },
   { title: "ReadHive", tech: ["React", "Node.js", "Express", "MySQL"],
     text: "Library management: books, students, borrowing, returns, renewals and transactions.",
-    demo: "", github: "https://github.com/ANU-2705-BN/ReadHive" },
+    demo: "https://readhive.nscet.org/", github: "https://github.com/ANU-2705-BN/ReadHive" },
   { title: "Portfolio Website", tech: ["HTML", "CSS", "JavaScript", "Vercel"],
     text: "My personal portfolio with projects, experience and a certificate viewer.",
     demo: "https://portfolio-anu-eight.vercel.app/", github: "https://github.com/ANU-2705-BN/Portfolio" },
